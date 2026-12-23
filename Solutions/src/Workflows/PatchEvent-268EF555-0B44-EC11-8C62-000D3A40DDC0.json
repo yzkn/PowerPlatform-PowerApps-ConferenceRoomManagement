@@ -1,0 +1,1152 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_be81b"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "f49792cb-a57d-4a53-94f2-bd94c22427d7"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "ID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ID / UPNを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "EventID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "予定IDを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "Start",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "開始時刻(JST)を指定してください (例: 2021-11-01T13:00:00)",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_3": {
+                  "title": "End",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "終了時刻(JST)を指定してください (例: 2021-11-01T14:00:00)",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "変数IDを初期化する": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f3e93cbd-11c6-4503-9177-65f87b02da2b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ID",
+                "type": "string",
+                "value": "@triggerBody()['text']"
+              }
+            ]
+          }
+        },
+        "変数EventIDを初期化する": {
+          "runAfter": {
+            "変数IDを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "11fc1a55-36ed-4708-94a2-385e20a86490"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "EventID",
+                "type": "string",
+                "value": "@triggerBody()['text_1']"
+              }
+            ]
+          }
+        },
+        "HTTP": {
+          "runAfter": {
+            "条件_End": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f2d91140-0324-4eb9-91d7-a04c23104933"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "PATCH",
+            "uri": "https://graph.microsoft.com/v1.0/users/@{variables('ID')}/events/@{variables('EventID')}",
+            "headers": {
+              "Prefer": "outlook.timezone=\"Asia/Tokyo\"",
+              "Content-Type": "application/json"
+            },
+            "body": "@variables('PatchBody')",
+            "authentication": {
+              "type": "ActiveDirectoryOAuth",
+              "tenant": "@first(outputs('TenantIDを取得する')?['body/value'])?['yaa_value']",
+              "audience": "https://graph.microsoft.com",
+              "clientId": "@first(outputs('ClientIDを取得する')?['body/value'])?['yaa_value']",
+              "secret": "@first(outputs('ClientKeyを取得する')?['body/value'])?['yaa_value']"
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          }
+        },
+        "条件": {
+          "actions": {
+            "JSON_の解析": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fadfaed5-fcbf-4030-a22a-5d3bbdbe60f1"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@body('HTTP')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "@@odata.context": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "@@odata.etag": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "createdDateTime": {
+                            "type": "string"
+                          },
+                          "lastModifiedDateTime": {
+                            "type": "string"
+                          },
+                          "changeKey": {
+                            "type": "string"
+                          },
+                          "categories": {
+                            "type": "array"
+                          },
+                          "transactionId": {},
+                          "originalStartTimeZone": {
+                            "type": "string"
+                          },
+                          "originalEndTimeZone": {
+                            "type": "string"
+                          },
+                          "iCalUId": {
+                            "type": "string"
+                          },
+                          "reminderMinutesBeforeStart": {
+                            "type": "integer"
+                          },
+                          "isReminderOn": {
+                            "type": "boolean"
+                          },
+                          "hasAttachments": {
+                            "type": "boolean"
+                          },
+                          "subject": {
+                            "type": "string"
+                          },
+                          "bodyPreview": {
+                            "type": "string"
+                          },
+                          "importance": {
+                            "type": "string"
+                          },
+                          "sensitivity": {
+                            "type": "string"
+                          },
+                          "isAllDay": {
+                            "type": "boolean"
+                          },
+                          "isCancelled": {
+                            "type": "boolean"
+                          },
+                          "isOrganizer": {
+                            "type": "boolean"
+                          },
+                          "responseRequested": {
+                            "type": "boolean"
+                          },
+                          "seriesMasterId": {},
+                          "showAs": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "webLink": {
+                            "type": "string"
+                          },
+                          "onlineMeetingUrl": {},
+                          "isOnlineMeeting": {
+                            "type": "boolean"
+                          },
+                          "onlineMeetingProvider": {
+                            "type": "string"
+                          },
+                          "allowNewTimeProposals": {
+                            "type": "boolean"
+                          },
+                          "isDraft": {
+                            "type": "boolean"
+                          },
+                          "hideAttendees": {
+                            "type": "boolean"
+                          },
+                          "responseStatus": {
+                            "type": "object",
+                            "properties": {
+                              "response": {
+                                "type": "string"
+                              },
+                              "time": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "body": {
+                            "type": "object",
+                            "properties": {
+                              "contentType": {
+                                "type": "string"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "start": {
+                            "type": "object",
+                            "properties": {
+                              "dateTime": {
+                                "type": "string"
+                              },
+                              "timeZone": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "end": {
+                            "type": "object",
+                            "properties": {
+                              "dateTime": {
+                                "type": "string"
+                              },
+                              "timeZone": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "location": {
+                            "type": "object",
+                            "properties": {
+                              "displayName": {
+                                "type": "string"
+                              },
+                              "locationType": {
+                                "type": "string"
+                              },
+                              "uniqueId": {
+                                "type": "string"
+                              },
+                              "uniqueIdType": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "locations": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "displayName": {
+                                  "type": "string"
+                                },
+                                "locationType": {
+                                  "type": "string"
+                                },
+                                "uniqueId": {
+                                  "type": "string"
+                                },
+                                "uniqueIdType": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "displayName",
+                                "locationType",
+                                "uniqueId",
+                                "uniqueIdType"
+                              ]
+                            }
+                          },
+                          "recurrence": {},
+                          "attendees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "type": "object",
+                                  "properties": {
+                                    "response": {
+                                      "type": "string"
+                                    },
+                                    "time": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "emailAddress": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "status",
+                                "emailAddress"
+                              ]
+                            }
+                          },
+                          "organizer": {
+                            "type": "object",
+                            "properties": {
+                              "emailAddress": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "onlineMeeting": {}
+                        },
+                        "required": [
+                          "@@odata.etag",
+                          "id",
+                          "createdDateTime",
+                          "lastModifiedDateTime",
+                          "changeKey",
+                          "categories",
+                          "transactionId",
+                          "originalStartTimeZone",
+                          "originalEndTimeZone",
+                          "iCalUId",
+                          "reminderMinutesBeforeStart",
+                          "isReminderOn",
+                          "hasAttachments",
+                          "subject",
+                          "bodyPreview",
+                          "importance",
+                          "sensitivity",
+                          "isAllDay",
+                          "isCancelled",
+                          "isOrganizer",
+                          "responseRequested",
+                          "seriesMasterId",
+                          "showAs",
+                          "type",
+                          "webLink",
+                          "onlineMeetingUrl",
+                          "isOnlineMeeting",
+                          "onlineMeetingProvider",
+                          "allowNewTimeProposals",
+                          "isDraft",
+                          "hideAttendees",
+                          "responseStatus",
+                          "body",
+                          "start",
+                          "end",
+                          "location",
+                          "locations",
+                          "recurrence",
+                          "attendees",
+                          "organizer",
+                          "onlineMeeting"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs"
+                  ]
+                }
+              }
+            },
+            "応答": {
+              "runAfter": {
+                "JSON_の解析": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3cf63a5f-d5aa-436e-9218-ef22b1224ab4"
+              },
+              "type": "Response",
+              "kind": "Http",
+              "inputs": {
+                "statusCode": 200,
+                "body": "@body('JSON_の解析')?['value']",
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "@@odata.etag": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "createdDateTime": {
+                        "type": "string"
+                      },
+                      "lastModifiedDateTime": {
+                        "type": "string"
+                      },
+                      "changeKey": {
+                        "type": "string"
+                      },
+                      "categories": {
+                        "type": "array"
+                      },
+                      "transactionId": {},
+                      "originalStartTimeZone": {
+                        "type": "string"
+                      },
+                      "originalEndTimeZone": {
+                        "type": "string"
+                      },
+                      "iCalUId": {
+                        "type": "string"
+                      },
+                      "reminderMinutesBeforeStart": {
+                        "type": "integer"
+                      },
+                      "isReminderOn": {
+                        "type": "boolean"
+                      },
+                      "hasAttachments": {
+                        "type": "boolean"
+                      },
+                      "subject": {
+                        "type": "string"
+                      },
+                      "bodyPreview": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string"
+                      },
+                      "sensitivity": {
+                        "type": "string"
+                      },
+                      "isAllDay": {
+                        "type": "boolean"
+                      },
+                      "isCancelled": {
+                        "type": "boolean"
+                      },
+                      "isOrganizer": {
+                        "type": "boolean"
+                      },
+                      "responseRequested": {
+                        "type": "boolean"
+                      },
+                      "seriesMasterId": {},
+                      "showAs": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "webLink": {
+                        "type": "string"
+                      },
+                      "onlineMeetingUrl": {},
+                      "isOnlineMeeting": {
+                        "type": "boolean"
+                      },
+                      "onlineMeetingProvider": {
+                        "type": "string"
+                      },
+                      "allowNewTimeProposals": {
+                        "type": "boolean"
+                      },
+                      "recurrence": {},
+                      "onlineMeeting": {},
+                      "responseStatus": {
+                        "type": "object",
+                        "properties": {
+                          "response": {
+                            "type": "string"
+                          },
+                          "time": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "contentType": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "start": {
+                        "type": "object",
+                        "properties": {
+                          "dateTime": {
+                            "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "end": {
+                        "type": "object",
+                        "properties": {
+                          "dateTime": {
+                            "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "location": {
+                        "type": "object",
+                        "properties": {
+                          "displayName": {
+                            "type": "string"
+                          },
+                          "locationUri": {
+                            "type": "string"
+                          },
+                          "locationType": {
+                            "type": "string"
+                          },
+                          "uniqueId": {
+                            "type": "string"
+                          },
+                          "uniqueIdType": {
+                            "type": "string"
+                          },
+                          "address": {
+                            "type": "object",
+                            "properties": {
+                              "street": {
+                                "type": "string"
+                              },
+                              "city": {
+                                "type": "string"
+                              },
+                              "state": {
+                                "type": "string"
+                              },
+                              "countryOrRegion": {
+                                "type": "string"
+                              },
+                              "postalCode": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coordinates": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      },
+                      "locations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "displayName": {
+                              "type": "string"
+                            },
+                            "locationUri": {
+                              "type": "string"
+                            },
+                            "locationType": {
+                              "type": "string"
+                            },
+                            "uniqueId": {
+                              "type": "string"
+                            },
+                            "uniqueIdType": {
+                              "type": "string"
+                            },
+                            "address": {
+                              "type": "object",
+                              "properties": {
+                                "street": {
+                                  "type": "string"
+                                },
+                                "city": {
+                                  "type": "string"
+                                },
+                                "state": {
+                                  "type": "string"
+                                },
+                                "countryOrRegion": {
+                                  "type": "string"
+                                },
+                                "postalCode": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "coordinates": {
+                              "type": "object",
+                              "properties": {}
+                            }
+                          },
+                          "required": [
+                            "displayName",
+                            "locationUri",
+                            "locationType",
+                            "uniqueId",
+                            "uniqueIdType",
+                            "address",
+                            "coordinates"
+                          ]
+                        }
+                      },
+                      "attendees": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "object",
+                              "properties": {
+                                "response": {
+                                  "type": "string"
+                                },
+                                "time": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "emailAddress": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "address": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "status",
+                            "emailAddress"
+                          ]
+                        }
+                      },
+                      "organizer": {
+                        "type": "object",
+                        "properties": {
+                          "emailAddress": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "address": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "応答_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "9d2c3f1e-fc0a-45c2-802a-c60590fd81ff"
+                },
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": "@outputs('HTTP')['statusCode']"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('HTTP')['statusCode']",
+              200
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "53173329-c0e4-4676-b3d7-702eb35d5a60"
+          },
+          "type": "If"
+        },
+        "応答_3": {
+          "runAfter": {
+            "HTTP": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8b6e1ba0-2b53-4aa9-beaa-2e58fe12167f"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": "@outputs('HTTP')['statusCode']"
+          }
+        },
+        "変数Startを初期化する": {
+          "runAfter": {
+            "変数EventIDを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "11fc1a55-36ed-4708-94a2-385e20a86490"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Start",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "変数Endを初期化する": {
+          "runAfter": {
+            "条件_Start_ne_null": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "11fc1a55-36ed-4708-94a2-385e20a86490"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "End",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "条件_StartEnd": {
+          "actions": {
+            "変数PatchBodyの設定_StartEnd": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ef39b447-0c80-4803-89dc-e112159fe486"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PatchBody",
+                "value": "{\n  \"start\": {\n    \"dateTime\": \"@{variables('Start')}\",\n    \"timeZone\": \"Asia/Tokyo\"\n  },\n  \"end\": {\n    \"dateTime\": \"@{variables('End')}\",\n    \"timeZone\": \"Asia/Tokyo\"\n  }\n}"
+              }
+            }
+          },
+          "runAfter": {
+            "変数を初期化する": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@variables('Start')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@variables('End')",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "90c97f16-c340-4a5c-b4d1-eed368aa15c5"
+          },
+          "type": "If"
+        },
+        "変数を初期化する": {
+          "runAfter": {
+            "TenantIDを取得する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5836559d-4835-44d8-ba36-70f765120da8"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "PatchBody",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "条件_Start": {
+          "actions": {
+            "変数PatchBodyの設定_Start": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e323a5b5-9382-4ede-b005-1184906c5db7"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PatchBody",
+                "value": "{\n  \"start\": {\n    \"dateTime\": \"@{variables('Start')}\",\n    \"timeZone\": \"Asia/Tokyo\"\n  }\n}"
+              }
+            }
+          },
+          "runAfter": {
+            "条件_StartEnd": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@variables('Start')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@variables('End')",
+                  ""
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fcd5ce94-43fa-4785-9c25-f873476abdc5"
+          },
+          "type": "If"
+        },
+        "条件_End": {
+          "actions": {
+            "変数PatchBodyの設定_End": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c4ce9f95-769f-4eb0-bc1e-c3e5e0dea384"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PatchBody",
+                "value": "{\n  \"end\": {\n    \"dateTime\": \"@{variables('End')}\",\n    \"timeZone\": \"Asia/Tokyo\"\n  }\n}"
+              }
+            }
+          },
+          "runAfter": {
+            "条件_Start": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@variables('Start')",
+                  ""
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@variables('End')",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b3107d2f-5673-4084-9cb3-47cd9702ed3a"
+          },
+          "type": "If"
+        },
+        "条件_Start_ne_null": {
+          "actions": {
+            "変数Startの設定": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "d588df14-c627-44f4-8cd8-9303dff97051"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Start",
+                "value": "@triggerBody()?['text_2']"
+              }
+            }
+          },
+          "runAfter": {
+            "変数Startを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerBody()?['text_2']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "3d42df66-11b2-43f9-a45d-d873caec44be"
+          },
+          "type": "If"
+        },
+        "条件_End_ne_null": {
+          "actions": {
+            "変数Endの設定": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "cf76a186-4853-4a75-9f19-e5bb61045515"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "End",
+                "value": "@triggerBody()?['text_3']"
+              }
+            }
+          },
+          "runAfter": {
+            "変数Endを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerBody()?['text_3']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "ad19b9ea-8bdf-450e-941d-35bfa81f7194"
+          },
+          "type": "If"
+        },
+        "ClientIDを取得する": {
+          "runAfter": {
+            "条件_End_ne_null": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/ClientID'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        },
+        "ClientKeyを取得する": {
+          "runAfter": {
+            "ClientIDを取得する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/ClientKey'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        },
+        "TenantIDを取得する": {
+          "runAfter": {
+            "ClientKeyを取得する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/TenantID'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

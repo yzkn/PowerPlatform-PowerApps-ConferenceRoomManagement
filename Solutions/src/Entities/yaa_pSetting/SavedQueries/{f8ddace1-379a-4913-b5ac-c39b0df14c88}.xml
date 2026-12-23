@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{f8ddace1-379a-4913-b5ac-c39b0df14c88}</savedqueryid>
+    <layoutxml>
+      <grid name="yaa_psettings" jump="yaa_key" select="1" icon="1" preview="0">
+        <row name="yaa_psetting" id="yaa_psettingid">
+          <cell name="yaa_key" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="yaa_psetting">
+          <attribute name="yaa_psettingid" />
+          <attribute name="yaa_key" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="pSetting検索ダイアログ ビュー" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

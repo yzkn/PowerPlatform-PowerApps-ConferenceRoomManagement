@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{d8d0061f-db4e-5892-a7fa-c786ea5a4812}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{de9a1c71-9d61-5777-8c43-976f3f4f20a9}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{cb1c39cc-2f9d-5e76-bca8-a238b92f93a5}" name="General"><labels><label description="全般" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{4efc8aeb-9d73-5032-ae6c-9dc92225eb1c}"><labels><label description="Key" languagecode="1041" /></labels><control id="yaa_key" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_key" /></cell></row>
+<row><cell id="{4c23cf3e-8742-5234-8855-3d076ba705d3}"><labels><label description="Value" languagecode="1041" /></labels><control id="yaa_value" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_value" /></cell></row>
+</rows></section></sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true"><Everyone /></DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>

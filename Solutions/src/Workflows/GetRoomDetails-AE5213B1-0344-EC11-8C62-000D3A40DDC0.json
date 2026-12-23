@@ -1,0 +1,397 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_be81b"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "f49792cb-a57d-4a53-94f2-bd94c22427d7"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "ID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ID / UPNを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "変数IDを初期化する": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f3e93cbd-11c6-4503-9177-65f87b02da2b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ID",
+                "type": "string",
+                "value": "@triggerBody()['text']"
+              }
+            ]
+          }
+        },
+        "HTTP": {
+          "runAfter": {
+            "TenantIDを取得する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f2d91140-0324-4eb9-91d7-a04c23104933"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://graph.microsoft.com/v1.0/places/@{variables('ID')}",
+            "headers": {
+              "Prefer": "outlook.timezone=\"Asia/Tokyo\""
+            },
+            "authentication": {
+              "type": "ActiveDirectoryOAuth",
+              "tenant": "@first(outputs('TenantIDを取得する')?['body/value'])?['yaa_value']",
+              "audience": "https://graph.microsoft.com",
+              "clientId": "@first(outputs('ClientIDを取得する')?['body/value'])?['yaa_value']",
+              "secret": "@first(outputs('ClientKeyを取得する')?['body/value'])?['yaa_value']"
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          }
+        },
+        "JSON_の解析": {
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fadfaed5-fcbf-4030-a22a-5d3bbdbe60f1"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('HTTP')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "@@odata.context": {
+                  "type": "string"
+                },
+                "@@odata.type": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "address": {},
+                "geoCoordinates": {},
+                "phone": {
+                  "type": "string"
+                },
+                "nickname": {
+                  "type": "string"
+                },
+                "emailAddress": {
+                  "type": "string"
+                },
+                "building": {},
+                "floorNumber": {},
+                "floorLabel": {},
+                "label": {},
+                "capacity": {
+                  "type": "integer"
+                },
+                "bookingType": {},
+                "audioDeviceName": {},
+                "videoDeviceName": {},
+                "displayDeviceName": {},
+                "isWheelChairAccessible": {
+                  "type": "boolean"
+                },
+                "tags": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "inputs"
+              ]
+            }
+          }
+        },
+        "PowerApp_または_Flow_に応答する": {
+          "runAfter": {
+            "JSON_の解析": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e816cfee-84c3-4551-995c-5f22a9db704b"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "id": "@body('JSON_の解析')?['id']",
+              "displayname": "@body('JSON_の解析')?['displayName']",
+              "phone": "@body('JSON_の解析')?['phone']",
+              "nickname": "@body('JSON_の解析')?['nickname']",
+              "emailaddress": "@body('JSON_の解析')?['emailAddress']",
+              "capacity": "@{body('JSON_の解析')?['capacity']}",
+              "iswheelchairaccessible": "@{body('JSON_の解析')?['isWheelChairAccessible']}",
+              "address": "@{body('JSON_の解析')?['address']}",
+              "geocoordinates": "@{body('JSON_の解析')?['geoCoordinates']}",
+              "building": "@{body('JSON_の解析')?['building']}",
+              "floornumber": "@{body('JSON_の解析')?['floorNumber']}",
+              "floorlabel": "@{body('JSON_の解析')?['floorLabel']}",
+              "label": "@{body('JSON_の解析')?['label']}",
+              "bookingtype": "@{body('JSON_の解析')?['bookingType']}",
+              "audiodevicename": "@{body('JSON_の解析')?['audioDeviceName']}",
+              "videodevicename": "@{body('JSON_の解析')?['videoDeviceName']}",
+              "displaydevicename": "@{body('JSON_の解析')?['displayDeviceName']}",
+              "context": "@body('JSON_の解析')?['@odata.context']",
+              "body": "@{body('HTTP')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "title": "ID",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "displayname": {
+                  "title": "DisplayName",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "phone": {
+                  "title": "Phone",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "nickname": {
+                  "title": "Nickname",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "emailaddress": {
+                  "title": "EmailAddress",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "capacity": {
+                  "title": "Capacity",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "iswheelchairaccessible": {
+                  "title": "IsWheelChairAccessible",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "address": {
+                  "title": "Address",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "geocoordinates": {
+                  "title": "GeoCoordinates",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "building": {
+                  "title": "Building",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "floornumber": {
+                  "title": "FloorNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "floorlabel": {
+                  "title": "FloorLabel",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "label": {
+                  "title": "Label",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "bookingtype": {
+                  "title": "BookingType",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "audiodevicename": {
+                  "title": "AudioDeviceName",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "videodevicename": {
+                  "title": "VideoDeviceName",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "displaydevicename": {
+                  "title": "DisplayDeviceName",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "context": {
+                  "title": "Context",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "body": {
+                  "title": "Body",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "ClientIDを取得する": {
+          "runAfter": {
+            "変数IDを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/ClientID'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        },
+        "ClientKeyを取得する": {
+          "runAfter": {
+            "ClientIDを取得する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/ClientKey'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        },
+        "TenantIDを取得する": {
+          "runAfter": {
+            "ClientKeyを取得する": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_pcredentials",
+              "$select": "yaa_value",
+              "$filter": "yaa_key eq 'Goudo/AADApp/TenantID'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "outputs"
+              ]
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityImageConfigs>
+    <EntityImageConfig>
+      <parententitylogicalname>yaa_mconferenceroom</parententitylogicalname>
+      <primaryimageattribute>yaa_thumbnail</primaryimageattribute>
+    </EntityImageConfig>
+    <EntityImageConfig>
+      <parententitylogicalname>yaa_mmap</parententitylogicalname>
+      <primaryimageattribute>yaa_mapimage</primaryimageattribute>
+    </EntityImageConfig>
+    <EntityImageConfig>
+      <parententitylogicalname>yaa_mroomstatus</parententitylogicalname>
+      <primaryimageattribute>yaa_icon</primaryimageattribute>
+    </EntityImageConfig>
+  </EntityImageConfigs>
+  <AttributeImageConfigs>
+    <AttributeImageConfig>
+      <attributelogicalname>yaa_thumbnail</attributelogicalname>
+      <parententitylogicalname>yaa_mconferenceroom</parententitylogicalname>
+      <canstorefullimage>1</canstorefullimage>
+    </AttributeImageConfig>
+    <AttributeImageConfig>
+      <attributelogicalname>yaa_mapimage</attributelogicalname>
+      <parententitylogicalname>yaa_mmap</parententitylogicalname>
+      <canstorefullimage>1</canstorefullimage>
+    </AttributeImageConfig>
+    <AttributeImageConfig>
+      <attributelogicalname>yaa_icon</attributelogicalname>
+      <parententitylogicalname>yaa_mroomstatus</parententitylogicalname>
+      <canstorefullimage>1</canstorefullimage>
+    </AttributeImageConfig>
+  </AttributeImageConfigs>
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <CustomControls />
+  <AppModuleSiteMaps />
+  <AppModules />
+  <EntityDataProviders />
+  <CanvasApps />
+  <Connectors />
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="ya_sharedcommondataserviceforapps_be81b">
+      <connectionreferencedisplayname>ConferenceRoomManagementSolution commondataserviceforapps</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="ya_sharedoffice365_124a1">
+      <connectionreferencedisplayname>ConferenceRoomManagementSolution office365</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="ya_sharedoffice365users_30dcf">
+      <connectionreferencedisplayname>ConferenceRoomManagementSolution office365users</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365users</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="yaa_sharedyaa5fgetpresenceconnector5f01c647c33275b153_abd3f">
+      <connectionreferencedisplayname>ConferenceRoomManagementSolution yaa-5fgetpresenceconnector-5f01c647c33275b153</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_yaa-5fgetpresenceconnector-5f01c647c33275b153</connectorid>
+      <customconnectorid>
+        <connectorid>c7289085-1e12-4e5a-9f2e-c01bd8ee170b</connectorid>
+      </customconnectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>
+  <Languages>
+    <Language>1041</Language>
+  </Languages>
+</ImportExportXml>

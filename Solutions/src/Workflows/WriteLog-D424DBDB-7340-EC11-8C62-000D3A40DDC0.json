@@ -1,0 +1,189 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365users": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedoffice365users_30dcf"
+        },
+        "api": {
+          "name": "shared_office365users"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_be81b"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "21f22ed5-3189-438d-9066-93a75257f329"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "DateTime",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "日時(UTC)を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "Level",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ログレベルを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "Message",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ログ内容を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_3": {
+                  "title": "Solution",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ソリューションを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_4": {
+                  "title": "App",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "アプリを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_5": {
+                  "title": "Function",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "関数を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_6": {
+                  "title": "Property",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "プロパティを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_7": {
+                  "title": "Line",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "行番号を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "マイ_プロフィールの取得_(V2)": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "499b9344-301f-489a-8c75-4d3c910d1eb9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_office365users",
+              "operationId": "MyProfile_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users"
+            },
+            "parameters": {},
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "新しい行を追加する": {
+          "runAfter": {
+            "変数を初期化する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c259958a-fc47-4e3d-8ecf-9bbd1d92ee2d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "yaa_taccesslogs",
+              "item/yaa_datetime": "@{triggerBody()['text']} ",
+              "item/yaa_logid": "@{outputs('マイ_プロフィールの取得_(V2)')?['body/userPrincipalName']} @{triggerBody()['text']} @{variables('GUID')}",
+              "item/yaa_app": "@triggerBody()['text_4']",
+              "item/yaa_function": "@triggerBody()['text_5']",
+              "item/yaa_level": "@triggerBody()['text_1']",
+              "item/yaa_line": "@triggerBody()['text_7']",
+              "item/yaa_message": "@triggerBody()['text_2']",
+              "item/yaa_property": "@triggerBody()['text_6']",
+              "item/yaa_solution": "@triggerBody()['text_3']",
+              "item/yaa_taccesslogid": "@variables('GUID')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "変数を初期化する": {
+          "runAfter": {
+            "マイ_プロフィールの取得_(V2)": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7283443e-2388-409c-9736-f3b2e915a5ce"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "GUID",
+                "type": "string",
+                "value": "@{guid()}"
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
