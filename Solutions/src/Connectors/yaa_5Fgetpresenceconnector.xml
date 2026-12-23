@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Connector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <connectorid>c7289085-1e12-4e5a-9f2e-c01bd8ee170b</connectorid>
+  <description></description>
+  <displayname>GetPresenceConnector</displayname>
+  <iconbrandcolor>#007ee5</iconbrandcolor>
+  <name>yaa_5Fgetpresenceconnector</name>
+  <connectortype>1</connectortype>
+  <openapidefinition>/Connector/yaa_5Fgetpresenceconnector_openapidefinition.json</openapidefinition>
+  <connectionparameters>/Connector/yaa_5Fgetpresenceconnector_connectionparameters.json</connectionparameters>
+  <policytemplateinstances>/Connector/yaa_5Fgetpresenceconnector_policytemplateinstances.json</policytemplateinstances>
+  <iconblob>/Connector/yaa_5Fgetpresenceconnector_iconblob.Png</iconblob>
+</Connector>

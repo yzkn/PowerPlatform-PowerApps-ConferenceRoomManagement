@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>yaa_getuserseventsparallelapp_880ee</Name>
+  <AppVersion>2022-02-02T04:28:38Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.22014.14.0</CreatedByClientVersion>
+  <MinClientVersion>3.22014.14.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"fc9f2e6d-868b-4a48-9f8f-f8937ffadc1e","deviceCapabilities":"","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","publisherVersion":"3.22014.14","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>GetUsersEventsParallelApp</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher xsi:nil="true"></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"64a15054-0731-4164-8227-7033b45331be":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1534/1.0.1534.2605/logicflows/icon.png","dataSources":["GetUsersEventsParallel"],"dependencies":["90495e39-af09-4af0-b787-a8b042d0b48d","8dfd07c2-98b6-4b99-9ad8-6650755353fb"],"dependents":[],"parameterHints":{"workflowName":{"value":"4cf1ebf9-64bb-44a7-b38e-82b702d06a17"},"workflowEntityId":{"value":"b879e582-5681-ec11-8d21-000d3acf5511"},"90495e39-af09-4af0-b787-a8b042d0b48d":{"value":"shared_commondataserviceforapps_1"},"8dfd07c2-98b6-4b99-9ad8-6650755353fb":{"value":"shared_commondataserviceforapps"}},"parameterHintsV2":{"workflowName":{"value":"4cf1ebf9-64bb-44a7-b38e-82b702d06a17"},"workflowEntityId":{"value":"b879e582-5681-ec11-8d21-000d3acf5511"},"shared_commondataserviceforapps_1":{"value":"90495e39-af09-4af0-b787-a8b042d0b48d"},"shared_commondataserviceforapps":{"value":"8dfd07c2-98b6-4b99-9ad8-6650755353fb"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"90495e39-af09-4af0-b787-a8b042d0b48d":{"id":"/providers/microsoft.powerapps/apis/shared_commondataserviceforapps","displayName":"Microsoft Dataverse","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1513/1.0.1513.2549/commondataserviceforapps/icon.png","dataSources":[],"dependencies":[],"dependents":["64a15054-0731-4164-8227-7033b45331be"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Premium"},"8dfd07c2-98b6-4b99-9ad8-6650755353fb":{"id":"/providers/microsoft.powerapps/apis/shared_commondataserviceforapps","displayName":"Microsoft Dataverse","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1513/1.0.1513.2549/commondataserviceforapps/icon.png","dataSources":[],"dependencies":[],"dependents":["64a15054-0731-4164-8227-7033b45331be"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Premium"}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/yaa_getuserseventsparallelapp_880ee_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/yaa_getuserseventsparallelapp_880ee_DocumentUri.msapp</DocumentUri>
+</CanvasApp>

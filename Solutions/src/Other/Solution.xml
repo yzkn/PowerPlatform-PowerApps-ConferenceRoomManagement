@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.22012.136" SolutionPackageVersion="9.2" languagecode="1041" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
+    <UniqueName>ConferenceRoomManagementSolution</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="ConferenceRoomManagementSolution" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.1.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>YAA</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="YAA" languagecode="1041" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>yaa</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>97609</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="yaa_mconferenceroom" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_mloglevel" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_mmap" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_mroomstatus" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_msettingtype" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_psetting" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_taccesslog" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_teventlog" behavior="0" />
+      <RootComponent type="29" id="{0b0032c0-7340-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{268ef555-0b44-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{3543bf25-f240-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{739273a1-4352-ec11-8f8e-000d3a415653}" behavior="0" />
+      <RootComponent type="29" id="{75fc467d-3348-ec11-8c62-000d3a40cfc3}" behavior="0" />
+      <RootComponent type="29" id="{8c36423f-9654-ec11-8f8e-000d3a415653}" behavior="0" />
+      <RootComponent type="29" id="{a513ad66-e653-ec11-8f8e-000d3a415653}" behavior="0" />
+      <RootComponent type="29" id="{a6ec8c00-0644-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{ae5213b1-0344-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{b879e582-5681-ec11-8d21-000d3acf5511}" behavior="0" />
+      <RootComponent type="29" id="{c7fbf347-f154-ec11-8f8f-002248623e43}" behavior="0" />
+      <RootComponent type="29" id="{d424dbdb-7340-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{d6774871-bf41-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{eb4fc583-3641-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="29" id="{fa029c9c-f354-ec11-8f8f-002248623e43}" behavior="0" />
+      <RootComponent type="29" id="{fea19c02-1c44-ec11-8c62-000d3a40ddc0}" behavior="0" />
+      <RootComponent type="300" schemaName="yaa_conferenceroomapp_51f9c" behavior="0" />
+      <RootComponent type="300" schemaName="yaa_getpresenceapp_1aabf" behavior="0" />
+      <RootComponent type="300" schemaName="yaa_getuserseventsparallelapp_880ee" behavior="0" />
+      <RootComponent type="300" schemaName="yaa_reservation_2625b" behavior="0" />
+      <RootComponent type="372" id="{c7289085-1e12-4e5a-9f2e-c01bd8ee170b}" schemaName="yaa_5Fgetpresenceconnector" behavior="0" />
+      <RootComponent type="431" schemaName="yaa_mconferenceroom yaa_thumbnail" behavior="0" />
+      <RootComponent type="431" schemaName="yaa_mmap yaa_mapimage" behavior="0" />
+      <RootComponent type="431" schemaName="yaa_mroomstatus yaa_icon" behavior="0" />
+      <RootComponent type="432" schemaName="yaa_mconferenceroom" behavior="0" />
+      <RootComponent type="432" schemaName="yaa_mmap" behavior="0" />
+      <RootComponent type="432" schemaName="yaa_mroomstatus" behavior="0" />
+      <RootComponent type="1" schemaName="yaa_pcredential" behavior="0" />
+      <RootComponent type="20" id="{cfc9e6c6-3e69-5748-93f8-93c96c16e7d0}" behavior="0" />
+      <RootComponent type="20" id="{82919826-44e4-5953-b337-17cdc81674ae}" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

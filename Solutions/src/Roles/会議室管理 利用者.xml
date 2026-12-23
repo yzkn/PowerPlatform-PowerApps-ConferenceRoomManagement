@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Role id="{cfc9e6c6-3e69-5748-93f8-93c96c16e7d0}" name="会議室管理 利用者" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvReadyaa_mConferenceRoom" level="Global" />
+    <RolePrivilege name="prvReadyaa_mLogLevel" level="Global" />
+    <RolePrivilege name="prvReadyaa_mMap" level="Global" />
+    <RolePrivilege name="prvReadyaa_mRoomStatus" level="Global" />
+    <RolePrivilege name="prvReadyaa_mSettingType" level="Global" />
+    <RolePrivilege name="prvReadyaa_pSetting" level="Global" />
+    <RolePrivilege name="prvReadyaa_tAccessLog" level="Global" />
+    <RolePrivilege name="prvReadyaa_tEventLog" level="Global" />
+  </RolePrivileges>
+</Role>

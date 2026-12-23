@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3a24d9ee-1dc7-4b9d-a942-9f0cea17104f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{296a615b-9e55-4c57-a2b4-59ed5410170e}" IsUserDefined="1">
+          <labels>
+            <label description="全般" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{15a146bb-029b-4017-ae6d-5de5ef55b146}">
+                  <labels>
+                    <label description="全般" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0e241943-fd8a-4fbf-b512-a01e2e1c5e94}">
+                        <labels>
+                          <label description="LogID" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_logid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="yaa_logid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{320b8cbd-33c5-4a8f-99c3-a1090d04af7f}">
+                        <labels>
+                          <label description="所有者" languagecode="1041" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e6ef469d-090e-412b-a715-184d87afeab5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ConferenceRoomEmail" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_conferenceroomemail" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_conferenceroomemail" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{27a3bcf2-b9da-41e1-93ae-f1d635540a70}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ScheduledStartTime" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_scheduledstarttime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="yaa_scheduledstarttime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b578450f-2b92-40c9-986f-0a82b232e8de}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ScheduledEndTime" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_scheduledendtime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="yaa_scheduledendtime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a705c75f-1b1c-40fa-af78-0e0b0c830968}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ActualStartTime" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_actualstarttime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="yaa_actualstarttime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c367c7c5-ea4c-4a51-a7d7-aaea72cd7e57}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ActualEndTime" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_actualendtime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="yaa_actualendtime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{20af7e72-3cfc-48a1-b9f6-2ef5b1cbc759}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="AutoCanceled" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_autocanceled" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="yaa_autocanceled" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a51ee868-d382-4c16-97d9-b2e921b9d9af}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EventID" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_eventid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_eventid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a01f82c-b51d-426f-93be-9e15a16eed65}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ICalUId" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_icaluid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_icaluid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bd5af0bf-c7ce-4172-b1e0-8cadb82c0ff3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ManualCanceled" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_manualcanceled" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="yaa_manualcanceled" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6d5f2cc1-a348-47b1-bf80-cd6e2bffc35e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="OrganizerEmail" languagecode="1041" />
+                        </labels>
+                        <control id="yaa_organizeremail" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="yaa_organizeremail" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{c03a0edc-e257-496d-a8e9-fbb036d48779}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e791020a-9103-4045-b32e-aa8fc22417b4}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{b2e5fff8-ecb1-49ba-8e0d-29f0169ba438}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{5963e419-4ede-491e-831c-6ae70d2b6410}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{6702b6d5-6e2a-4e02-996c-05c066823a8b}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{fb1a3ae4-6049-4635-a250-9acce345c636}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{55e7b8da-d325-48d9-a81e-e1a1cabf7e38}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{ba144da1-290a-4869-9511-3d61fdb4aac8}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>

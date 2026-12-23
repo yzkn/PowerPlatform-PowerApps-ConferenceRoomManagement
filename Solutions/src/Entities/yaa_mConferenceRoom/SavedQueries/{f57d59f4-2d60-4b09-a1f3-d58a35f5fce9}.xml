@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f57d59f4-2d60-4b09-a1f3-d58a35f5fce9}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="yaa_email" select="1" icon="1" preview="1">
+        <row name="result" id="yaa_mconferenceroomid">
+          <cell name="yaa_email" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="yaa_mconferenceroom">
+          <attribute name="yaa_mconferenceroomid" />
+          <attribute name="yaa_email" />
+          <attribute name="createdon" />
+          <order attribute="yaa_email" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="非アクティブなmConferenceRooms" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
